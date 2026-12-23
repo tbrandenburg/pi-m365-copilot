@@ -37,6 +37,34 @@ pi -e ./index.ts --provider m365 --model gpt-6.2-sol -p "Reply with exactly: pon
 
 To use it from any directory instead, run `pi install /path/to/pi-m365-copilot`.
 
+## Use with other agents
+
+The upstream proxy also runs standalone, sharing the same login cache. Start it in one terminal:
+
+```bash
+export M365_PROXY_KEY=pick-a-secret
+node vendor/m365-copilot-proxy/packages/proxy/bin/m365-proxy.mjs 4143   # binds 127.0.0.1
+```
+
+Then point an agent at `http://127.0.0.1:4143/v1` with that key. Model ids come from `GET /v1/models`.
+
+**opencode** (verified with v2.5.1). `--standalone` is needed for the inline config to reach opencode's server:
+
+```bash
+OPENCODE_CONFIG_CONTENT='{"provider":{"m365":{"npm":"@ai-sdk/openai-compatible","name":"M365","options":{"baseURL":"http://127.0.0.1:4143/v1","apiKey":"'"$M365_PROXY_KEY"'"},"models":{"gpt-6.2-sol":{"name":"GPT-6.2 Sol"}}}}}' \
+  opencode --standalone run -m m365/gpt-6.2-sol "your prompt"
+```
+
+**Others**, per the upstream README and not tested here:
+
+| Agent | Setting |
+|---|---|
+| Any OpenAI client | Base URL `http://127.0.0.1:4143/v1`, API key = `M365_PROXY_KEY` |
+| Codex | `base_url = "http://127.0.0.1:4143/v1"`, `wire_api = "responses"` |
+| Claude Code | `ANTHROPIC_BASE_URL=http://127.0.0.1:4143`, plus `M365_HARNESS_PROMPT=lean` on the proxy |
+
+Keep the proxy on loopback and keep the key set: it spends your signed-in account for anyone who can reach it.
+
 ## Configuration
 
 All optional; everything else is the upstream proxy's own environment.

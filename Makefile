@@ -11,8 +11,7 @@ build:  ## build the pinned upstream proxy
 	cd $(UPSTREAM) && pnpm install --frozen-lockfile && pnpm build
 
 $(SHIM):
-	mkdir -p $(dir $@)
-	echo 'export { default } from "../../index.ts";' > $@
+	@node -e "const f=require('fs');f.mkdirSync('.pi/extensions',{recursive:true});f.writeFileSync('.pi/extensions/m365.ts','export { default } from \\\"../../index.ts\\\";\\n')"
 
 run: $(SHIM)  ## start pi in this repo with the extension loaded
 	pi
@@ -35,4 +34,4 @@ stop:  ## stop proxies started from this checkout (matches the vendored script p
 	-pkill -f "$(CURDIR)/$(PROXY_BIN)"
 
 clean:  ## remove build output and the local shim
-	rm -rf $(UPSTREAM)/packages/*/.output $(UPSTREAM)/packages/*/dist $(UPSTREAM)/packages/*/*.tsbuildinfo .pi
+	@node -e "const f=require('fs'),p=require('path');for(const d of f.readdirSync('$(UPSTREAM)/packages')){for(const n of ['.output','dist'])f.rmSync(p.join('$(UPSTREAM)/packages',d,n),{recursive:true,force:true})};f.rmSync('.pi',{recursive:true,force:true})"

@@ -17,7 +17,8 @@ run: $(SHIM)  ## start pi in this repo with the extension loaded
 	pi
 
 # Smoke test against the real proxy; needs no M365 account.
-test:  ## real Pi + real proxy: provider listed, lazy start, auth error surfaced, no orphan
+test:  ## unit tests, then real Pi + real proxy: provider listed, lazy start, auth error surfaced, no orphan
+	@node --test "test/*.test.ts"
 	@test -f $(PROXY_BIN) || { echo "run 'make install' first"; exit 1; }
 	@T=$$(mktemp -d); export PI_CODING_AGENT_DIR=$$T; \
 	pi -e ./index.ts --list-models 2>&1 | grep -q claude-sonnet-5.5 || { echo "FAIL provider not listed"; exit 1; }; \

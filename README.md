@@ -20,6 +20,7 @@ Then `/model` -> M365 Copilot -> GPT-5.5 Think Deeper. The first request opens a
 
 - The proxy starts on a free loopback port when an `m365` model is selected or first used (not at Pi launch).
 - A random per-process `M365_PROXY_KEY` is used; `M365_ENABLE_INTERACTIVE_APPROVAL=1` is set unless you already set it. `M365_NO_INTERACTIVE=1` vetoes the browser.
+- The sign-in browser is passed to the proxy as `CHROMIUM_PATH`: your own valid `CHROMIUM_PATH`, else Edge/Chrome, else the newest installed Playwright Chromium. If none is found, the proxy's default applies.
 - Only the child this extension spawned is stopped, on Pi exit.
 - Env: `M365_PROXY_BIN` (path to another `m365-proxy.mjs`, default: the vendored build), `M365_PROXY_PORT` (default: random free port).
 

@@ -3,6 +3,7 @@ import { randomBytes } from "node:crypto";
 import { existsSync } from "node:fs";
 import { createServer } from "node:net";
 import { fileURLToPath } from "node:url";
+import { findBrowser } from "./browser.ts";
 import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
 
 const PROVIDER = "m365";
@@ -84,11 +85,13 @@ export default async function (pi: ExtensionAPI) {
 
   const start = () =>
     new Promise<void>((resolve, reject) => {
+      const browser = findBrowser();
       const proc = spawn(process.execPath, [BIN, String(port)], {
         stdio: ["ignore", "ignore", "pipe"],
         env: {
           M365_ENABLE_INTERACTIVE_APPROVAL: "1",
           ...process.env,
+          ...(browser ? { CHROMIUM_PATH: browser } : {}),
           M365_PROXY_KEY: key,
           HOST: "127.0.0.1",
         },

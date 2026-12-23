@@ -1,0 +1,12 @@
+{
+  "name": "pi-m365-copilot",
+  "version": "0.1.0",
+  "description": "Pi extension that runs cramt/m365-copilot-proxy and registers it as a provider",
+  "keywords": ["pi-package", "m365", "copilot"],
+  "license": "MIT",
+  "type": "module",
+  "files": ["index.ts", "README.md"],
+  "pi": { "extensions": ["./index.ts"] },
+  "peerDependencies": { "@earendil-works/pi-coding-agent": "*" },
+  "scripts": { "test": "bash test/e2e.sh" }
+}

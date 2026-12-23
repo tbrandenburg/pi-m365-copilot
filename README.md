@@ -37,6 +37,27 @@ pi -e ./index.ts --provider m365 --model gpt-6.2-sol -p "Reply with exactly: pon
 
 To use it from any directory instead, run `pi install /path/to/pi-m365-copilot`.
 
+## Supported models
+
+Registered in Pi by this extension (ids as the proxy serves them). Whether your seat may use one is decided by Microsoft; some need a premium licence.
+
+- `m365/claude-sonnet-5.5`
+- `m365/claude-opus-5.5`
+- `m365/gpt-6.2`
+- `m365/gpt-6.2-sol`
+- `m365/gpt-6.1-sol`
+- `m365/gpt-6-sol`
+- `m365/gpt-6-think-deeper`
+- `m365/gpt-5.6-think-deeper`
+- `m365/gpt-5.5-think-deeper`
+- `m365/claude-sonnet-5`
+- `m365/claude-opus-4.8`
+- `m365/claude-sonnet-4.6`
+- `m365/mai-flash`
+- `m365/m365-copilot`
+
+The proxy knows more (`GET /v1/models` lists 82 entries). Credit-charged models (astra, fable) and the cowork/code runtimes are left out on purpose.
+
 ## Use with other agents
 
 The upstream proxy also runs standalone, sharing the same login cache. Start it in one terminal:

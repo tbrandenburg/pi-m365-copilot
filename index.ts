@@ -22,20 +22,41 @@ const freePort = () =>
     });
   });
 
-const model = (id: string, name: string) => ({
+const COMPAT = {
+  supportsDeveloperRole: false,
+  supportsReasoningEffort: false,
+  supportsUsageInStreaming: false,
+};
+
+// [id, name, context window]. IDs come from the proxy's GET /v1/models; Copilot-credit
+// tones (astra, fable) and the cowork/code runtimes are left out so nothing bills by surprise.
+const MODELS: Array<[string, string, number]> = [
+  ["claude-sonnet-5.5", "Claude Sonnet 5.5", 640_000],
+  ["claude-opus-5.5", "Claude Opus 5.5", 640_000],
+  ["gpt-6.2", "GPT-6.2", 272_000],
+  ["gpt-6.2-sol", "GPT-6.2 Sol", 272_000],
+  ["gpt-6.1-sol", "GPT-6.1 Sol", 272_000],
+  ["gpt-6-sol", "GPT-6 Sol", 272_000],
+  ["gpt-6-think-deeper", "GPT-6 Think Deeper", 80_000],
+  ["gpt-5.6-think-deeper", "GPT-5.6 Think Deeper", 128_000],
+  ["gpt-5.5-think-deeper", "GPT-5.5 Think Deeper", 128_000],
+  ["claude-sonnet-5", "Claude Sonnet 5", 640_000],
+  ["claude-opus-4.8", "Claude Opus 4.8", 640_000],
+  ["claude-sonnet-4.6", "Claude Sonnet 4.6", 640_000],
+  ["mai-flash", "MAI Flash", 128_000],
+  ["m365-copilot", "M365 Copilot (Auto)", 128_000],
+];
+
+const model = ([id, name, contextWindow]: [string, string, number]) => ({
   type: "chat" as const,
   id,
   name,
   reasoning: false,
   input: ["text" as const],
   cost: { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 },
-  contextWindow: 128000,
+  contextWindow,
   maxTokens: 16384,
-  compat: {
-    supportsDeveloperRole: false,
-    supportsReasoningEffort: false,
-    supportsUsageInStreaming: false,
-  },
+  compat: COMPAT,
 });
 
 export default async function (pi: ExtensionAPI) {
@@ -49,10 +70,7 @@ export default async function (pi: ExtensionAPI) {
     baseUrl: base,
     apiKey: key,
     api: "openai-completions",
-    models: [
-      model("gpt-5.5-think-deeper", "GPT-5.5 Think Deeper"),
-      model("m365-copilot", "M365 Copilot (Auto)"),
-    ],
+    models: MODELS.map(model),
   });
 
   const stop = () => {

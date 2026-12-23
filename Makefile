@@ -20,7 +20,7 @@ run: $(SHIM)  ## start pi in this repo with the extension loaded
 test:  ## real Pi + real proxy: provider listed, lazy start, auth error surfaced, no orphan
 	@test -f $(PROXY_BIN) || { echo "run 'make install' first"; exit 1; }
 	@T=$$(mktemp -d); export PI_CODING_AGENT_DIR=$$T; \
-	pi -e ./index.ts --list-models 2>&1 | grep -q gpt-5.5-think-deeper || { echo "FAIL provider not listed"; exit 1; }; \
+	pi -e ./index.ts --list-models 2>&1 | grep -q claude-sonnet-5.5 || { echo "FAIL provider not listed"; exit 1; }; \
 	pgrep -fa '[m]365-proxy.mjs' && { echo "FAIL proxy started eagerly"; exit 1; }; \
 	OUT=$$(M365_NO_INTERACTIVE=1 timeout 90 pi -e ./index.ts --provider m365 --model gpt-5.5-think-deeper --no-session -p hi 2>&1); \
 	echo "$$OUT" | grep -q 'cannot authenticate' || { echo "FAIL proxy did not start/answer: $$OUT"; exit 1; }; \

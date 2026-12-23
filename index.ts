@@ -1,10 +1,13 @@
 import { spawn, type ChildProcess } from "node:child_process";
 import { randomBytes } from "node:crypto";
+import { existsSync } from "node:fs";
 import { createServer } from "node:net";
+import { fileURLToPath } from "node:url";
 import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
 
 const PROVIDER = "m365";
-const BIN = process.env.M365_PROXY_BIN || "m365-proxy";
+const VENDORED = fileURLToPath(new URL("./vendor/m365-copilot-proxy/packages/proxy/bin/m365-proxy.mjs", import.meta.url));
+const BIN = process.env.M365_PROXY_BIN || VENDORED;
 const READY_MS = 60_000;
 
 const key = randomBytes(24).toString("hex");
@@ -63,7 +66,7 @@ export default async function (pi: ExtensionAPI) {
 
   const start = () =>
     new Promise<void>((resolve, reject) => {
-      const proc = spawn(BIN, [String(port)], {
+      const proc = spawn(process.execPath, [BIN, String(port)], {
         stdio: ["ignore", "ignore", "pipe"],
         env: {
           M365_ENABLE_INTERACTIVE_APPROVAL: "1",
@@ -80,7 +83,7 @@ export default async function (pi: ExtensionAPI) {
         dead = true;
         reject(new Error(`m365-proxy: ${msg}${err ? `\n${err.trim()}` : ""}`));
       };
-      proc.once("error", (e) => fail(`cannot start '${BIN}' (${e.message}). Set M365_PROXY_BIN.`));
+      proc.once("error", (e) => fail(`cannot start (${e.message})`));
       proc.once("exit", (code, sig) => {
         if (child === proc) child = undefined;
         fail(`exited (${sig ?? code})`);

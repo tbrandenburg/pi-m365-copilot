@@ -4,6 +4,8 @@ Pi extension that runs the unmodified [cramt/m365-copilot-proxy](https://github.
 
 ## Install (from a checkout)
 
+On Windows, `make install`, `make run` and `make clean` work from `cmd`; `make test`, `make lint` and `make stop` need Git Bash or WSL (they use `mktemp`, `pgrep`, `pkill`).
+
 Needs Node 24+ and pnpm 10+, and a work/school Entra account with M365 Copilot.
 
 ```bash

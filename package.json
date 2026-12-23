@@ -1,6 +1,6 @@
 {
   "name": "pi-m365-copilot",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Pi extension that runs cramt/m365-copilot-proxy and registers it as a provider",
   "keywords": [
     "pi-package",

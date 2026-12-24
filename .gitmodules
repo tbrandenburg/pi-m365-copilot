@@ -1,3 +1,4 @@
 [submodule "vendor/m365-copilot-proxy"]
 	path = vendor/m365-copilot-proxy
-	url = https://github.com/cramt/m365-copilot-proxy
+	url = https://github.com/tbrandenburg/m365-copilot-proxy
+	branch = fix/glued-shell-repeat

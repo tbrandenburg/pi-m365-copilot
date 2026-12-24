@@ -112,7 +112,7 @@ make test    # unit tests + real Pi against the real proxy (no account needed)
 make clean   # remove build output and the shim
 ```
 
-`test`, `lint` and `stop` need Git Bash or WSL on Windows. To update upstream: check out a new commit in `vendor/m365-copilot-proxy`, run `make install`, commit the submodule pointer.
+`test`, `lint` and `stop` need Git Bash or WSL on Windows. The submodule points at a fork with one patch on top of upstream (a repeated `bash` block with a glued closer was read as no tool call, [cramt/m365-copilot-proxy#239](https://github.com/cramt/m365-copilot-proxy/issues/239)); switch `.gitmodules` back once upstream has it. To update upstream: check out a new commit in `vendor/m365-copilot-proxy`, run `make install`, commit the submodule pointer.
 
 ## Status
 

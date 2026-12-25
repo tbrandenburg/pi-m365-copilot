@@ -91,6 +91,7 @@ export default async function (pi: ExtensionAPI) {
         env: {
           M365_ENABLE_INTERACTIVE_APPROVAL: "1",
           ...process.env,
+          M365_FRAMING_VARIANT: process.env.M365_FRAMING_VARIANT || "relay_skill_explicit",
           ...(browser ? { CHROMIUM_PATH: browser } : {}),
           M365_PROXY_KEY: key,
           HOST: "127.0.0.1",
